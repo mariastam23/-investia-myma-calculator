@@ -4,87 +4,63 @@
 <title>INVéSTIA Properties X myma.ai — Price Calculator</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=GFS+Didot&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f2ea;--card:#fff;--ink:#2b3f5c;--mut:#6b778a;--gold:#b8975a;--pink:#ef4f8a;--mauve:#c07a92;--line:#e3dccd;color-scheme:light}
+:root{--bg:#f6f2ea;--card:#fff;--ink:#2b3f5c;--mut:#6b778a;--gold:#b8975a;--pink:#ef4f8a;--mauve:#c07a92;--line:#e3dccd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2638;--card:#243350;--ink:#eee8da;--mut:#a9b3c4;--line:#3a4a6a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b2638;--card:#243350;--ink:#eee8da;--mut:#a9b3c4;--line:#3a4a6a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Montserrat,Arial,sans-serif;overflow-x:hidden}
-#app{width:100%;max-width:100%;margin:0 auto;min-width:0;color:var(--ink);background:var(--bg);font:14px/1.5 Montserrat,Arial,sans-serif;overflow-wrap:anywhere}
-#app *,#app *::before,#app *::after,#quote *,#quote *::before,#quote *::after{box-sizing:border-box}
-#app h1,#app h2,#app h3,#quote h1,#quote h2,#quote h3{font-family:'GFS Didot',Georgia,serif;font-weight:400;margin:0;text-transform:uppercase;letter-spacing:.08em}
-#app header{text-align:center;padding:30px 20px 14px;position:relative}
-#app .brand,#quote .brand{color:var(--gold);letter-spacing:.3em;font-size:12px;text-transform:uppercase}
-#app h1{font-size:clamp(21px,3vw,32px);margin:9px 0;line-height:1.25;color:var(--ink)}
-#app h1 b{color:var(--pink);font-weight:400}
-#app .sub{color:var(--mut);max-width:680px;margin:0 auto;font-size:13px}
-#app .lang{position:absolute;right:18px;top:calc(12px + env(safe-area-inset-top,0px));display:flex;gap:5px}
-#app button,#app select,#app input,#app textarea{font:inherit;color:inherit;max-width:100%}
-#app .lang button{border:1px solid var(--gold);background:none;padding:5px 11px;cursor:pointer;color:var(--ink);min-height:34px}
-#app .lang button.on{background:var(--gold);color:#fff}
-#app main{width:100%;max-width:1180px;margin:0 auto;padding:14px 20px 42px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){#app main{grid-template-columns:repeat(2,minmax(0,1fr))}#app .wide{grid-column:1/-1}}
-#app section{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:20px;min-width:0;width:100%}
-#app h2{font-size:16px;color:var(--gold);margin-bottom:12px;line-height:1.35}
-#app label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:11px 0 5px;line-height:1.45}
-#app input[type=text],#app input[type=number],#app input[type=email],#app select,#app textarea{display:block;width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;box-shadow:none;min-height:42px}
-#app .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;min-width:0}
-#app .chk{display:flex;gap:8px;align-items:center;margin:7px 0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);line-height:1.45}
-#app .chk input{accent-color:var(--pink);width:17px;height:17px;min-width:17px;margin:0}
-#app .hint{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.6}
-#app .warn{color:var(--pink)}
-#app .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
-#app .k{border:1px solid var(--line);padding:12px;text-align:center;min-width:0}
-#app .k small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-#app .k b{font-size:clamp(16px,2vw,20px);color:var(--ink);overflow-wrap:anywhere}
-#app .k.hl{background:var(--mauve);color:#fff;border-color:var(--mauve)}#app .k.hl small,#app .k.hl b{color:#fff}
-#app .tw{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-#app table{border-collapse:collapse;width:100%;font-size:12px}
-#app th,#app td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-#app th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-#app th:first-child,#app td:first-child{text-align:left;white-space:normal;min-width:125px}
-#app .pos{color:var(--pink)}#app .neg{color:#2e8b57}
-#app .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);border:0;padding:12px 22px;min-height:44px;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;font-size:11px;margin-top:14px;max-width:100%;white-space:normal}
-#app .btn:hover{background:var(--pink);color:#fff}
-#app .f{display:grid;grid-template-columns:minmax(0,1fr) 90px 150px;gap:8px;align-items:center;margin:6px 0;font-size:12px}
-#app .two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){#app .two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#app #gbody{min-width:0}#app #gbody td input{width:68px;min-width:58px;text-align:right;padding:6px}#app #gbody td select{width:145px;min-width:120px;padding:6px}#app #gbody td input[type=checkbox]{width:auto;min-width:0}
-#app .src{font-size:10px;color:var(--mut);text-align:left!important;min-width:170px}
-#app tr.tot td{font-weight:600;border-top:2px solid var(--gold)}#app tr.hl td{background:var(--pink);color:#fff;font-weight:600}
-#quote{display:none;width:100%;max-width:100%;color:var(--ink);background:#fff;overflow-wrap:anywhere}
-#quote h1{font-size:20px;text-align:center}
-#quote .qh{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:14px}
-#quote .qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:14px;font-size:12px}
-#quote h3{font-size:12px;color:var(--gold);margin-bottom:4px}
-#quote .note{font-size:10px;color:#555;margin-top:12px}
-#gnote,#app .src{display:none}
-@media(max-width:640px){
- #app header{padding:62px 14px 14px}
- #app .lang{right:12px;top:10px}
- #app .brand{font-size:10px;letter-spacing:.22em}
- #app h1{font-size:23px}
- #app .sub{font-size:12px}
- #app main{padding:10px 12px 28px;gap:12px}
- #app section{padding:16px 13px}
- #app .g2{grid-template-columns:minmax(0,1fr);gap:0}
- #app input[type=text],#app input[type=number],#app input[type=email],#app select{font-size:16px;min-height:46px}
- #app .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #app .k{padding:9px 6px}
- #app .k b{font-size:16px}
- #app .f{grid-template-columns:minmax(0,1fr) 64px 105px;gap:5px;font-size:11px}
- #app #gbody table{min-width:680px}
- #app .btn{width:100%;padding:12px 14px}
- #quote .qb{grid-template-columns:1fr}
-}
-@media(max-width:380px){#app .cards{grid-template-columns:1fr}#app .iv-never{display:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Montserrat,Arial,sans-serif}
+h1,h2,h3{font-family:'GFS Didot',Georgia,serif;font-weight:400;margin:0;text-transform:uppercase;letter-spacing:.08em}
+header{text-align:center;padding:28px 16px 12px}
+.brand{color:var(--gold);letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(20px,4vw,32px);margin:8px 0}
+h1 b{color:var(--pink);font-weight:400}
+.sub{color:var(--mut);max-width:640px;margin:0 auto}
+.lang{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top,0px))}
+button,select,input{font:inherit;color:inherit}
+.lang button{border:1px solid var(--gold);background:none;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--gold);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+section{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:18px;min-width:0}
+h2{font-size:15px;color:var(--gold);margin-bottom:12px}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 3px}
+input[type=text],input[type=number],input[type=email],select{width:100%;padding:8px;border:1px solid var(--line);background:var(--bg);border-radius:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)}
+.chk input{accent-color:var(--pink);width:16px;height:16px}
+.hint{font-size:11px;color:var(--mut);margin-top:4px}
+.warn{color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{border:1px solid var(--line);padding:10px;text-align:center}
+.k small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.k b{font-size:18px;color:var(--ink)}
+.k.hl{background:var(--mauve);color:#fff;border-color:var(--mauve)}.k.hl small,.k.hl b{color:#fff}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.pos{color:var(--pink)}.neg{color:#2e8b57}
+.btn{background:var(--ink);color:var(--bg);border:0;padding:12px 22px;cursor:pointer;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-top:14px}
+.btn:hover{background:var(--pink);color:#fff}
+.f{display:grid;grid-template-columns:1fr 90px 150px;gap:8px;align-items:center;margin:5px 0;font-size:12px}
+.two{display:grid;gap:16px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+#gbody td input{width:64px;text-align:right}#gbody td select{width:150px}#gbody td input[type=checkbox]{width:auto}.src{font-size:10px;color:var(--mut);text-align:left!important;min-width:170px}
+tr.tot td{font-weight:600;border-top:2px solid var(--gold)}tr.hl td{background:var(--pink);color:#fff;font-weight:600}
+@media print{body.pg #app{display:block!important}body.pg header,body.pg main>section:not(#gsec),body.pg #quote,body.pg .btn{display:none!important}}
+#quote{display:none}.wrap{table-layout:fixed}.wrap th,.wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}.txt th,.txt td{text-align:left}.txt th:nth-child(1){width:18%}.txt th:nth-child(2){width:44%}.txt th:nth-child(3){width:38%}#gch{overflow-x:auto}#quote table{max-width:100%}#gnote,.src,.hint{display:none}
 @media print{
+ :root{--bg:#fff;--card:#fff;--ink:#2b3f5c;--mut:#555;--line:#ddd}
+ #app{display:none!important}#quote{display:block;padding:0;color:#2b3f5c;background:#fff}
  body{background:#fff}
- body.pg #app{display:none!important}
- body.pg #quote{display:block!important;padding:0 12px;color:#2b3f5c;background:#fff}
- #quote{display:block!important}
- #quote table{width:100%;font-size:10px}
- #quote th,#quote td{white-space:normal;padding:5px}
  @page{margin:14mm}
 }
+#quote h1{font-size:20px;text-align:center}
+#quote .qh{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:14px}
+#quote .qb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;font-size:12px}
+#quote h3{font-size:12px;color:var(--gold);margin-bottom:4px}
+#quote .note{font-size:10px;color:#555;margin-top:12px}
 </style></head><body>
 <div id="app">
 <header>
@@ -271,7 +247,7 @@ function gbuild(){
 const old={};document.querySelectorAll('#gbody input,#gbody select,#gbody textarea').forEach(e=>old[e.id]=e.type=='checkbox'?e.checked:(e.tagName=='TEXTAREA'&&!e.dataset.d?null:e.value));
 const sel=(id,v)=>`<select id='g_s_${id}' onchange='grow()'><option value='h'${v=='h'?' selected':''}>${P('Hotel data|Στοιχεία μονάδας')}</option><option value='e'${v=='e'?' selected':''}>${P('INVéSTIA estimate|Εκτίμηση INVéSTIA')}</option></select>`;
 const inp=a=>a.map(x=>`<div class='f'><span>${P(x[1])}</span><input type='number' step='any' id='g_${x[0]}' value='${x[2]}' oninput='grow()'>${sel(x[0],x[3])}</div>`).join('');
-$('gh').textContent=P('Growth estimate – linked to the pricing above|Εκτίμηση ανάπτυξης – συνδεδεμένη με την τιμολόγηση παραπάνω');
+$('gh').textContent=P('Business case under conditions (illustrative)|Business case υπό προϋποθέσεις (ενδεικτικό)');
 $('gbody').innerHTML=`<p class='hint'>${P('Rooms, selected solutions, discount and fees come from the calculator above. A lever switches off if its solution is not selected or its box is unticked. For each assumption choose whether it is hotel data or your estimate; the PDF shows this.|Τα δωμάτια, οι λύσεις, η έκπτωση και τα τέλη προέρχονται από τον υπολογιστή παραπάνω. Ένας παράγοντας κέρδους απενεργοποιείται αν δεν έχει επιλεγεί η λύση του ή αν ξετσεκάρεις το κουτί του. Για κάθε παραδοχή επέλεξε αν είναι στοιχείο της μονάδας ή δική σου εκτίμηση· το PDF το δείχνει.')}</p><div class='two'><div>${inp(GB)}</div><div><label class='chk'><input type='checkbox' id='g_cdi' onchange='grow()'><span>${P('Include Cultural & Destination Intelligence|Συμπερίληψη Cultural & Destination Intelligence')}</span></label><label>${P('Staff savings method|Μέθοδος εξοικονόμησης προσωπικού')}</label><select id='g_smeth' onchange='grow()'><option value='h'>${P('Hours saved × staff cost|Ώρες που εξοικονομούνται × κόστος')}</option><option value='f'>${P('Position avoided (FTE) – never both|Θέση που αποφεύγεται (FTE) – ποτέ και τα δύο')}</option></select><details style='margin-top:10px'><summary>${P('Month-by-month occupancy and ADR (optional, replaces the averages)|Πληρότητα και ADR ανά μήνα (προαιρετικά, αντικαθιστά τους μέσους όρους)')}</summary><label class='chk'><input type='checkbox' id='g_prof' onchange='grow()'><span>${P('Use monthly profile (example values are placeholders)|Χρήση μηνιαίου προφίλ (οι τιμές-παράδειγμα είναι placeholders)')}</span></label><table><tr><th></th><th>Occ %</th><th>ADR €</th></tr>${MN.map((m,i)=>`<tr><td>${P(m)}</td><td><input type='number' id='g_po${i}' value='${PO[i]}' oninput='grow()'></td><td><input type='number' id='g_pa${i}' value='${PA[i]}' oninput='grow()'></td></tr>`).join('')}</table></details><div id='glink' class='hint'></div></div></div><div><h2 style='margin-top:14px'>${P('Success conditions (shown in the PDF)|Προϋποθέσεις επιτυχίας (εμφανίζονται στο PDF)')}</h2><textarea id='g_cond' rows='8' style='width:100%;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit' oninput='this.dataset.d=1;grow()'>${esc(P(COND))}</textarea><p class='hint'>${P('Only list what the hotel and you actually commit to.|Γράψε μόνο ό,τι δεσμεύεται πραγματικά το ξενοδοχείο και εσύ.')}</p></div><div class='tw'><table><tr><th></th><th></th><th>${P('Conservative|Συντηρητικό')}</th><th>${P('Base|Βασικό')}</th><th>${P('Optimistic|Αισιόδοξο')}</th><th>${P('Source|Πηγή')}</th><th class='src'>${P('Basis|Βάση')}</th></tr>${GSC.map(x=>`<tr><td>${x[4]?`<input type='checkbox' id='g_inc_${x[0]}' checked onchange='grow()'>`:''}</td><td>${P(x[1])}</td>${[0,1,2].map(i=>`<td><input type='number' step='any' id='g_${x[0]}${i}' value='${x[2][i]}' oninput='grow()'></td>`).join('')}<td>${sel(x[0],'e')}</td><td class='src'>${P(x[3])}</td></tr>`).join('')}</table></div><div class='tw'><table id='gres'></table></div><div id='gch'></div><div id='gnote' class='hint'></div><button class='btn' onclick='gprint()'>${P('Print growth estimate|Εκτύπωση εκτίμησης ανάπτυξης')}</button>`;
 for(const k in old){const e=$(k);if(e){if(e.type=='checkbox')e.checked=old[k];else if(old[k]!==null){e.value=old[k];if(e.tagName=='TEXTAREA')e.dataset.d=1}}}
 grow()}
@@ -299,15 +275,28 @@ $('gres').innerHTML=h;
 const base=R[1].an,tr=[];
 [...GB,...GSC].forEach(x=>{GOV={[x[0]]:0.8};const a=gR().R[1].an-base;GOV={[x[0]]:1.2};const b=gR().R[1].an-base;GOV={};const m=Math.max(Math.abs(a),Math.abs(b));if(m>1)tr.push([x[1],a,b,m])});
 tr.sort((x,y)=>y[3]-x[3]);const mx=tr.length?tr[0][3]:1;
-const TOR=`<h3 style='margin-top:12px'>${P('Sensitivity: base scenario, −20% / +20% on one assumption (annual net)|Ευαισθησία: βασικό σενάριο, −20% / +20% σε μία παραδοχή (ετήσιο καθαρό)')}</h3><table>${tr.slice(0,10).map(x=>`<tr><td>${P(x[0])}</td><td style='width:42%'><div style='display:flex;height:12px'><div style='width:50%;display:flex;justify-content:flex-end'><div style='width:${Math.max(0,-Math.min(x[1],x[2]))/mx*100}%;background:#c2255f'></div></div><div style='width:50%'><div style='width:${Math.max(0,Math.max(x[1],x[2]))/mx*100}%;background:#2e8b57'></div></div></div></td><td>${fm(x[1])} / ${fm(x[2])}</td></tr>`).join('')}</table>`;
+const tt=tr.slice(0,10),TH=tt.length*26+34;
+const TOR=`<h3 style='margin-top:12px'>${P('Sensitivity: base scenario, −20% / +20% on one assumption (annual net)|Ευαισθησία: βασικό σενάριο, −20% / +20% σε μία παραδοχή (ετήσιο καθαρό)')}</h3><svg viewBox='0 0 700 ${TH}' width='100%' style='max-width:700px;color:inherit'>${tt.length?`<line x1='400' y1='2' x2='400' y2='${TH-26}' stroke='currentColor' opacity='.4'/>`:''}${tt.map((x,i)=>{const lo=Math.min(x[1],x[2]),hi=Math.max(x[1],x[2]),y=i*26+6;return `<text x='0' y='${y+13}' font-size='11' fill='currentColor'>${esc(P(x[0]).slice(0,40))}</text>${lo<0?`<rect x='${400+lo/mx*140}' y='${y}' width='${-lo/mx*140}' height='16' fill='#c2255f'/>`:''}${hi>0?`<rect x='400' y='${y}' width='${hi/mx*140}' height='16' fill='#2e8b57'/>`:''}<text x='548' y='${y+13}' font-size='10' fill='currentColor'>${fm(lo)} / ${fm(hi)}</text>`}).join('')}<text x='400' y='${TH-8}' font-size='10' text-anchor='middle' fill='currentColor'>${P('◄ lower annual net · higher annual net ►|◄ χαμηλότερο ετήσιο καθαρό · υψηλότερο ►')}</text></svg>${tt.length?'':`<p class='hint'>${P('No assumption changes the result. Select at least one solution.|Καμία παραδοχή δεν αλλάζει το αποτέλεσμα. Επέλεξε τουλάχιστον μία λύση.')}</p>`}`;
 const lv=LV.map((l,j)=>[P(l),R[1].v[j]]).filter(x=>x[1]>0.5),bmax=Math.max(1,...lv.map(x=>x[1]));
 const BAR=`<h3 style='margin-top:12px'>${P('Annual benefit by source, base scenario|Ετήσιο όφελος ανά πηγή, βασικό σενάριο')}</h3><svg viewBox='0 0 600 ${lv.length*28+10}' width='100%' style='max-width:620px;color:inherit'>${lv.map((x,i)=>`<text x='0' y='${i*28+17}' font-size='11' fill='currentColor'>${esc(x[0].slice(0,44))}</text><rect x='270' y='${i*28+6}' width='${x[1]/bmax*230}' height='16' fill='#b8975a'/><text x='${276+x[1]/bmax*230}' y='${i*28+19}' font-size='11' fill='currentColor'>${fm(x[1])}</text>`).join('')}</svg>`;
 const cols=['#c2255f','#b8975a','#2e8b57'],pts=R.map(r=>{let c=-GS;const a=[c];for(let m=1;m<=24;m++){const f=g('ramp')>0?Math.min(1,m/g('ramp')):1;c+=r.tot/12*f-mon*FF/12;a.push(c)}return a}),flat=pts.flat(),lo=Math.min(0,...flat),hi=Math.max(1,...flat),X=m=>40+m*22.5,Y=v=>10+(hi-v)/(hi-lo||1)*170;
 const LINE=`<h3 style='margin-top:12px'>${P('Cumulative net cash after setup, 24 months (annualised, ignores timing of seasons)|Σωρευτική καθαρή ταμειακή ροή μετά την εγκατάσταση, 24 μήνες (ετησιοποιημένη, αγνοεί τη χρονική θέση των σεζόν)')}</h3><svg viewBox='0 0 600 222' width='100%' style='max-width:620px;color:inherit'><line x1='40' y1='${Y(0)}' x2='580' y2='${Y(0)}' stroke='currentColor' opacity='.4'/>${pts.map((a,i)=>`<polyline fill='none' stroke='${cols[i]}' stroke-width='2' points='${a.map((v,m)=>X(m)+','+Y(v)).join(' ')}'/>`).join('')}<text x='0' y='14' font-size='10' fill='currentColor'>${fm(hi)}</text><text x='0' y='${Y(lo)}' font-size='10' fill='currentColor'>${fm(lo)}</text>${[0,6,12,18,24].map(m=>`<text x='${X(m)-4}' y='196' font-size='10' fill='currentColor'>${m}</text>`).join('')}<text x='40' y='214' font-size='10' fill='currentColor'>${P('months|μήνες')}:  <tspan fill='${cols[0]}'>■</tspan> ${P('Conservative|Συντηρητικό')}  <tspan fill='${cols[1]}'>■</tspan> ${P('Base|Βασικό')}  <tspan fill='${cols[2]}'>■</tspan> ${P('Optimistic|Αισιόδοξο')}</text></svg>`;
-const CH=BAR+LINE+TOR;$('gch').innerHTML=CH;
+let AIV='';
+if(gate[4]){const base=100000/3,nf=v=>new Intl.NumberFormat(L=='el'?'el-GR':'en-IE',{maximumFractionDigits:0}).format(v),mg=g('vm')-GA[2];
+const trs=[0.1,0.25,0.5,1].map(sh=>`<tr><td>${Math.round(sh*100)}%</td><td>${nf(base*sh)}</td><td>${nf(base*sh*NN*mg/100)}</td></tr>`).join('');
+AIV=`<h3 style='margin-top:12px'>${P('aiva reference: Osborn House case study (Myma, vendor-reported)|aiva παράδειγμα: case study Osborn House (Myma, αναφορά παρόχου)')}</h3><p class='note' style='font-size:12px'>${P('Boutique hotel, first 3 months after launch just before Christmas: 1,000+ voucher views, 200+ prepaid vouchers sold, $100,000+ in revenue received in advance (currency as written on the source page, not converted). Rough implied figures from these lower bounds: about 500 per voucher and about 33,000 per month. Revenue received in advance is not profit: vouchers are redeemed later at a cost, and not all are redeemed. One property in a gifting peak; this is not a forecast for another hotel. Source: myma.ai/osborn-case-study.|Boutique ξενοδοχείο, πρώτοι 3 μήνες μετά την έναρξη λίγο πριν τα Χριστούγεννα: 1.000+ προβολές voucher, 200+ προπληρωμένα voucher που πουλήθηκαν, $100.000+ έσοδα που εισπράχθηκαν εκ των προτέρων (νόμισμα όπως αναγράφεται στην πηγή, χωρίς μετατροπή). Πρόχειρα μεγέθη από αυτά τα κατώτατα όρια: περίπου 500 ανά voucher και περίπου 33.000 τον μήνα. Τα έσοδα που εισπράττονται εκ των προτέρων δεν είναι κέρδος: τα voucher εξαργυρώνονται αργότερα με κόστος και δεν εξαργυρώνονται όλα. Ένα κατάλυμα σε περίοδο δώρων· δεν αποτελεί πρόβλεψη για άλλο ξενοδοχείο. Πηγή: myma.ai/osborn-case-study.')}</p><table class='wrap'><tr><th>${P('Share of the case-study monthly sales|Ποσοστό των μηνιαίων πωλήσεων του case study')}</th><th>${P('Monthly voucher sales (source currency)|Μηνιαίες πωλήσεις voucher (νόμισμα πηγής)')}</th><th>${P('Annual margin after platform commission, before minimum fee, redemption cost and breakage (same units)|Ετήσιο περιθώριο μετά την προμήθεια πλατφόρμας, πριν από ελάχιστο τέλος, κόστος εξαργύρωσης και breakage (ίδιες μονάδες)')}</th></tr>${trs}</table>`}
+const nfx=v=>new Intl.NumberFormat(L=='el'?'el-GR':'en-IE',{maximumFractionDigits:0}).format(v);
+let CSR='';
+const chOn=$('c_chat').checked,vcOn=$('c_voice').checked;
+if(chOn||vcOn){const tm=125/30.4,tp=46871/8/tm,net=Math.max(0,g('ota')-g('dcost'));let rw='';
+if(chOn)rw+=`<tr><td>Tanoa Hotel Group</td><td>${P('8 properties, 24 May–26 Sep 2026: NZD 46,871 reported gross booking value attributed to chatbot conversations, 37 bookings, 111 room nights, 1,161 clicks to the direct booking engine.|8 καταλύματα, 24 Μαΐου–26 Σεπτεμβρίου 2026: NZD 46.871 αναφερόμενη ακαθάριστη αξία κρατήσεων που αποδίδεται σε συνομιλίες chatbot, 37 κρατήσεις, 111 διανυκτερεύσεις, 1.161 κλικ προς τη μηχανή απευθείας κρατήσεων.')}</td><td>${P('About NZD 1,267 per booking, about 3 nights per booking, about 3.2% of clicks ended in an attributed booking, about NZD '+nfx(tp)+' per property per month. Gross value; the attribution method is not described.|Περίπου NZD 1.267 ανά κράτηση, περίπου 3 διανυκτερεύσεις ανά κράτηση, περίπου 3,2% των κλικ κατέληξε σε αποδιδόμενη κράτηση, περίπου NZD '+nfx(tp)+' ανά κατάλυμα τον μήνα. Ακαθάριστη αξία· η μέθοδος απόδοσης δεν περιγράφεται.')}</td></tr><tr><td>Turtle Bay Resort</td><td>${P('7-month data period: reported ROI above 200x; direct booking conversion up more than 50% since reopening, partly attributed to the chatbot; 1,500 guests consented to contact; 510 booking enquiries and 23 group leads captured.|Περίοδος δεδομένων 7 μηνών: αναφερόμενο ROI πάνω από 200x· η μετατροπή σε απευθείας κρατήσεις αυξήθηκε πάνω από 50% από την επαναλειτουργία, εν μέρει λόγω του chatbot· 1.500 επισκέπτες έδωσαν συγκατάθεση επικοινωνίας· καταγράφηκαν 510 αιτήματα κράτησης και 23 group leads.')}</td><td>${P('About 73 booking enquiries and 3.3 group leads per month. The page states neither the cost behind the ROI nor how much of the conversion rise is due to the chatbot; its headline mentions $200k in bookings without a breakdown.|Περίπου 73 αιτήματα κράτησης και 3,3 group leads τον μήνα. Η σελίδα δεν αναφέρει ούτε το κόστος πίσω από το ROI ούτε πόσο της αύξησης μετατροπής οφείλεται στο chatbot· ο τίτλος αναφέρει $200k σε κρατήσεις χωρίς ανάλυση.')}</td></tr>`;
+rw+=`<tr><td>Reunion Resort &amp; Golf Club</td><td>${P('2,300-acre resort: 211 staff hours saved with the chatbot and assistance tools; the period is not stated.|Resort 2.300 στρεμμάτων: 211 ώρες προσωπικού εξοικονομήθηκαν με το chatbot και τα εργαλεία υποστήριξης· η περίοδος δεν αναφέρεται.')}</td><td>${P('At your staff cost, 211 hours is about '+fm(211*g('hr'))+', and only if hours become fewer hires or overtime. No monthly rate can be derived.|Με το κόστος προσωπικού σου, 211 ώρες αντιστοιχούν περίπου σε '+fm(211*g('hr'))+', και μόνο αν οι ώρες γίνονται λιγότερες προσλήψεις ή υπερωρίες. Δεν προκύπτει μηνιαίος ρυθμός.')}</td></tr>`;
+const trs=chOn?[0.25,0.5,1].map(sh=>`<tr><td>${Math.round(sh*100)}%</td><td>${nfx(tp*sh)}</td><td>${nfx(tp*sh*NN*net/100)}</td></tr>`).join(''):'';
+CSR=`<h3 style='margin-top:12px'>${P('Reference points from Myma-published case studies (vendor-reported, not forecasts)|Σημεία αναφοράς από case studies που δημοσιεύει η Myma (αναφορά παρόχου, όχι προβλέψεις)')}</h3><table class='wrap txt'><tr><th>${P('Property|Κατάλυμα')}</th><th>${P('What the source reports|Τι αναφέρει η πηγή')}</th><th>${P('What it implies here|Τι σημαίνει εδώ')}</th></tr>${rw}</table>${chOn?`<table class='wrap'><tr><th>${P('Share of Tanoa per-property monthly attributed value|Ποσοστό της μηνιαίας αποδιδόμενης αξίας ανά κατάλυμα Tanoa')}</th><th>${P('Monthly value (NZD, not converted)|Μηνιαία αξία (NZD, χωρίς μετατροπή)')}</th><th>${P('Annual OTA commission saved, upper bound (same units)|Ετήσια εξοικονόμηση προμήθειας OTA, ανώτατο όριο (ίδιες μονάδες)')}</th></tr>${trs}</table>`:''}<p class='note' style='font-size:12px'>${P('The upper bound assumes every attributed booking would otherwise have gone through an OTA; attributed bookings may have happened anyway. Gross booking value is not profit and not net of cancellations. Single properties, methods not described, currency not converted. These figures are not used in the scenario calculations above. Sources: myma.ai/tanoa-hotel-group-case-study, /turtle-bay-case-study, /reunion-resort-case-study.|Το ανώτατο όριο υποθέτει ότι κάθε αποδιδόμενη κράτηση θα είχε γίνει αλλιώς μέσω OTA· οι αποδιδόμενες κρατήσεις μπορεί να είχαν γίνει ούτως ή άλλως. Η ακαθάριστη αξία κρατήσεων δεν είναι κέρδος και δεν έχει αφαιρεθεί από ακυρώσεις. Μεμονωμένα καταλύματα, μέθοδοι που δεν περιγράφονται, χωρίς μετατροπή νομίσματος. Τα στοιχεία αυτά δεν χρησιμοποιούνται στους υπολογισμούς σεναρίων παραπάνω. Πηγές: myma.ai/tanoa-hotel-group-case-study, /turtle-bay-case-study, /reunion-resort-case-study.')}</p>`}
+const CH=BAR+LINE+TOR;$('gch').innerHTML=CH+AIV+CSR;
 const ct=`<h3>${P('Success conditions|Προϋποθέσεις επιτυχίας')}</h3><p class='note' style='font-size:11px'>${esc($('g_cond').value).replace(/\n/g,'<br>')}</p>`;
-const ass=`<h3 style='margin-top:12px'>${P('Assumptions and sources|Παραδοχές και πηγές')}</h3><table>${GB.map(x=>`<tr><td>${P(x[1])}</td><td>${g(x[0])}</td><td>${srcL($('g_s_'+x[0]).value)}</td></tr>`).join('')}${GSC.map(x=>`<tr><td>${P(x[1])}</td><td>${[0,1,2].map(i=>g(x[0]+i)).join(' / ')}</td><td>${srcL($('g_s_'+x[0]).value)}</td></tr>`).join('')}</table>`;
-GQ=`<div style='page-break-before:always'><div class='qh'><div class='brand'>INVéSTIA Properties &nbsp;X&nbsp; myma.ai</div><h1>${P('Business case under conditions (illustrative)|Business case υπό προϋποθέσεις (ενδεικτικό)')}</h1></div><p class='note'>${esc($('pname').value)} · ${rooms} ${P('rooms|δωμάτια')} · ${prof?P('monthly profile|μηνιαίο προφίλ'):g('occ')+'%, ADR '+fm(g('adr'))} · ${NN} ${P('months open|μήνες λειτουργίας')}</p><table>${h}</table>${CH}${ct}${ass}<p class='note'>${P('Illustrative scenarios based on assumptions entered by INVéSTIA Properties. Not a forecast, guarantee or commitment; actual results vary by property. One-off setup is paid once and is not part of the recurring figures.|Ενδεικτικά σενάρια βάσει παραδοχών της INVéSTIA Properties. Δεν αποτελούν πρόβλεψη, εγγύηση ή δέσμευση· τα πραγματικά αποτελέσματα διαφέρουν ανά μονάδα. Η εγκατάσταση είναι εφάπαξ και δεν περιλαμβάνεται στα επαναλαμβανόμενα μεγέθη.')}</p></div>`;
+const ass=`<h3 style='margin-top:12px'>${P('Assumptions and sources|Παραδοχές και πηγές')}</h3><table class='wrap'>${GB.map(x=>`<tr><td>${P(x[1])}</td><td>${g(x[0])}</td><td>${srcL($('g_s_'+x[0]).value)}</td></tr>`).join('')}${GSC.map(x=>`<tr><td>${P(x[1])}</td><td>${[0,1,2].map(i=>g(x[0]+i)).join(' / ')}</td><td>${srcL($('g_s_'+x[0]).value)}</td></tr>`).join('')}</table>`;
+GQ=`<div style='page-break-before:always'><div class='qh'><div class='brand'>INVéSTIA Properties &nbsp;X&nbsp; myma.ai</div><h1>${P('Business case under conditions (illustrative)|Business case υπό προϋποθέσεις (ενδεικτικό)')}</h1></div><p class='note'>${esc($('pname').value)} · ${rooms} ${P('rooms|δωμάτια')} · ${prof?P('monthly profile|μηνιαίο προφίλ'):g('occ')+'%, ADR '+fm(g('adr'))} · ${NN} ${P('months open|μήνες λειτουργίας')}</p><table>${h}</table>${CH}${AIV}${CSR}${ct}${ass}<p class='note'>${P('Illustrative scenarios based on assumptions entered by INVéSTIA Properties. Not a forecast, guarantee or commitment; actual results vary by property. One-off setup is paid once and is not part of the recurring figures.|Ενδεικτικά σενάρια βάσει παραδοχών της INVéSTIA Properties. Δεν αποτελούν πρόβλεψη, εγγύηση ή δέσμευση· τα πραγματικά αποτελέσματα διαφέρουν ανά μονάδα. Η εγκατάσταση είναι εφάπαξ και δεν περιλαμβάνεται στα επαναλαμβανόμενα μεγέθη.')}</p></div>`;
 $('quote').innerHTML=QB+($('incg').checked?GQ:'');
 $('glink').textContent=P('Linked from pricing (net of discount, excl. VAT): setup |Από την τιμολόγηση (μετά την έκπτωση, χωρίς ΦΠΑ): εγκατάσταση ')+fm(GS)+P(', monthly |, μηνιαία ')+fm(mon);
 $('gnote').textContent=P('Month-to-month: the client can leave at any time. Staff savings count only if hours become fewer hires or overtime; never combine both methods. Revenue levers use the flow-through margin.|Μήνα-με-μήνα: ο πελάτης μπορεί να φύγει οποτεδήποτε. Η εξοικονόμηση προσωπικού μετράει μόνο αν οι ώρες γίνονται λιγότερες προσλήψεις ή υπερωρίες· ποτέ και οι δύο μέθοδοι μαζί. Οι παράγοντες εσόδων χρησιμοποιούν το περιθώριο κέρδους.')}
